@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title> ฟอร์มบันทึกรายการ </title>
+ 
+  <link rel="stylesheet" href="style.css">
+ <script src="script.js"></script>
+
+</head>
+
+<body>
+    
+        <div class="app-shell">
+
+        <header class="app-header">
+            <h1>ระบบบันทึกรายรับ-รายจ่าย</h1>
+        </header>
+
+        <section class="card form-card">
+            <form id="budgetForm" class="form-grid">
+                <div class="field">
+                    <label for="item">ชื่อรายการ</label>
+                    <input type="text" id="item" name="item" required placeholder="กรุณากรอกรายการ" maxlength="50">
+                </div>
+
+                 <div class="field">
+                    <label for="amount">จำนวนเงิน</label>
+                    <input type="number" id="amount" name="amount" required placeholder="กรุณาระบุจำนวนเงิน" step="1" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="date">วันที่</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                 <div class="field">
+                    <label for="time">เวลา</label>
+                    <input type="time" id="time" name="time" required>
+                </div>
+
+
+                <div class="field">
+                    <label for="transaction">ประเภทรายการ</label>
+                    <select id="transaction" name="transaction" required>
+                        <option value="">--ประเภทรายการ--</option>
+                        <option value="รายรับ">รายรับ</option>
+                        <option value="รายจ่าย">รายจ่าย</option>
+                    </select>
+                </div>
+
+
+                <div class="field form-actions">
+                    <input type="submit" value="ตกลง" class="btn btn-primary">
+                    <input type="reset" value="ยกเลิก" class="btn btn-ghost">
+                </div>
+            </form>
+        </section>
+
+        <section class="lists-grid"> 
+
+            <div class="card list-panel list-panel--income">
+                <h2 class="list-title"><span class="dot dot--income"></span>รายรับทั้งหมด</h2>
+                <ul id="incomeList" class="tx-list">
+                </ul>
+            </div>
+
+         <div class="card list-panel list-panel--expense">
+                <h2 class="list-title"><span class="dot dot--expense"></span>รายจ่ายทั้งหมด</h2>
+                <ul id="expenseList" class="tx-list">
+                </ul>
+            </div>
+        </section>   
+
+
+         <section class="summary-card">
+            <h2>สรุปยอด</h2>
+            <div id="summary" class="summary-rows">
+                <p class="summary-row"><span>รายรับรวม</span> <span><span id="totalIncome">0</span> บาท</span></p>
+                <p class="summary-row"><span>รายจ่ายรวม</span> <span><span id="totalExpense">0</span> บาท</span></p>
+                <p class="summary-row summary-row--balance"><span>ยอดคงเหลือ</span> <span><span id="balance">0</span> บาท</span></p>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>
